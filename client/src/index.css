@@ -1,0 +1,30 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --color-ink-950: #07080b;
+  --color-ink-900: #0d0f14;
+  --color-ink-850: #12151c;
+  --color-ink-800: #181c25;
+  --color-ink-700: #252a36;
+  --color-ink-500: #5b6475;
+  --color-ink-300: #9aa3b5;
+  --color-accent: #7cf29c;
+  --color-accent-600: #4fd877;
+  --color-warn: #f5c451;
+  --color-danger: #ff6b6b;
+  --color-info: #6cb8ff;
+}
+
+html, body, #root { height: 100%; }
+body { @apply bg-ink-950 text-zinc-100 font-sans antialiased; }
+::selection { background: var(--color-accent); color: #000; }
+
+.input {
+  @apply w-full rounded-md border border-ink-700 bg-ink-900 px-3 py-2 text-sm text-zinc-100 placeholder:text-ink-500 outline-none transition focus:border-accent/70 focus:ring-2 focus:ring-accent/20 disabled:opacity-50;
+}
+.label { @apply mb-1 block text-xs font-medium uppercase tracking-wider text-ink-300; }
+.hint { @apply mt-1 text-xs text-ink-500; }
+.scroll-thin::-webkit-scrollbar { width: 8px; height: 8px; }
+.scroll-thin::-webkit-scrollbar-thumb { background: var(--color-ink-700); border-radius: 8px; }
